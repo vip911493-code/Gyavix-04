@@ -1,0 +1,495 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Public GRAVYX pilot profile indexed by Firebase UID (never stores email, password, or private account data).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^GRV-[A-Z0-9]{6}$"
+        },
+        "callsign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        },
+        "googleDisplayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 48
+        },
+        "avatarMode": {
+          "type": "string",
+          "enum": ["google", "suit", "preset"]
+        },
+        "avatarUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "avatarPresetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "equippedSkinId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "skinId": { "type": "string" },
+            "armorId": { "type": "string" },
+            "effectId": { "type": "string" },
+            "primaryColorId": { "type": "string" },
+            "accentColorId": { "type": "string" }
+          }
+        },
+        "publicStats": {
+          "type": "object",
+          "properties": {
+            "levelsCompleted": { "type": "integer" },
+            "highestUnlocked": { "type": "integer" },
+            "totalStars": { "type": "integer" },
+            "coins": { "type": "integer" },
+            "crystals": { "type": "integer" },
+            "bossesDefeated": { "type": "integer" },
+            "achievementsUnlocked": { "type": "integer" },
+            "totalPlayTimeSec": { "type": "integer" },
+            "recentCompleted": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "levelId": { "type": "string" },
+                  "levelNumber": { "type": "integer" },
+                  "levelName": { "type": "string" },
+                  "stars": { "type": "integer" },
+                  "clearTime": { "type": "number" },
+                  "completedAtMs": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "playerId", "callsign", "equippedSkinId", "createdAt", "updatedAt"]
+    },
+    "PrivateSaveProgress": {
+      "title": "PrivateSaveProgress",
+      "description": "Owner-only synced game progression document enabling seamless multi-device cloud sync.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "coins": { "type": "integer" },
+        "crystals": { "type": "integer" },
+        "highestUnlocked": { "type": "integer" },
+        "levelStats": { "type": "object" },
+        "bossStats": { "type": "object" },
+        "coopStats": { "type": "object" },
+        "defeatedBossIds": { "type": "array" },
+        "unlockedPowers": { "type": "array" },
+        "ownedItemIds": { "type": "array" },
+        "equipped": { "type": "object" },
+        "dailyRewards": { "type": "object" },
+        "claimedAchievements": { "type": "array" },
+        "claimedClearBonuses": { "type": "array" },
+        "claimedStarRewards": { "type": "object" },
+        "claimedCoinIds": { "type": "array" },
+        "claimedCrystalIds": { "type": "array" },
+        "stats": { "type": "object" },
+        "recentCompletedLevels": { "type": "array" },
+        "profilePrefs": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "coins", "crystals", "highestUnlocked", "updatedAt"]
+    },
+    "PlayerDirectoryEntry": {
+      "title": "PlayerDirectoryEntry",
+      "description": "Public exact-ID lookup entry mapping GRV-XXXXXX Player ID to pilot card (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^GRV-[A-Z0-9]{6}$"
+        },
+        "callsign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        },
+        "googleDisplayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 48
+        },
+        "avatarMode": {
+          "type": "string",
+          "enum": ["google", "suit", "preset"]
+        },
+        "avatarUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "avatarPresetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "equippedSkinId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "playerId", "callsign", "equippedSkinId", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Pending friend request between two GRAVYX pilots.",
+      "type": "object",
+      "properties": {
+        "pairId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 257,
+          "pattern": "^[a-zA-Z0-9_\\-]+_[a-zA-Z0-9_\\-]+$"
+        },
+        "uidA": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uidB": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "toUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromPlayerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^GRV-[A-Z0-9]{6}$"
+        },
+        "fromCallsign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        },
+        "toPlayerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^GRV-[A-Z0-9]{6}$"
+        },
+        "toCallsign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "pairId",
+        "uidA",
+        "uidB",
+        "fromUid",
+        "toUid",
+        "fromPlayerId",
+        "fromCallsign",
+        "toPlayerId",
+        "toCallsign",
+        "status",
+        "createdAt"
+      ]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Confirmed mutual friendship between two GRAVYX pilots.",
+      "type": "object",
+      "properties": {
+        "pairId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 257,
+          "pattern": "^[a-zA-Z0-9_\\-]+_[a-zA-Z0-9_\\-]+$"
+        },
+        "uidA": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uidB": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerAId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^GRV-[A-Z0-9]{6}$"
+        },
+        "playerACallsign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        },
+        "playerBId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^GRV-[A-Z0-9]{6}$"
+        },
+        "playerBCallsign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        },
+        "acceptedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "pairId",
+        "uidA",
+        "uidB",
+        "playerAId",
+        "playerACallsign",
+        "playerBId",
+        "playerBCallsign",
+        "acceptedBy",
+        "createdAt"
+      ]
+    },
+    "GameInvite": {
+      "title": "GameInvite",
+      "description": "Multiplayer room invitation between two confirmed friends.",
+      "type": "object",
+      "properties": {
+        "inviteId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pairId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 257,
+          "pattern": "^[a-zA-Z0-9_\\-]+_[a-zA-Z0-9_\\-]+$"
+        },
+        "fromUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "toUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromPlayerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^GRV-[A-Z0-9]{6}$"
+        },
+        "fromCallsign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        },
+        "roomCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[0-9]{6}$"
+        },
+        "levelNumber": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "declined", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "inviteId",
+        "pairId",
+        "fromUid",
+        "toUid",
+        "fromPlayerId",
+        "fromCallsign",
+        "roomCode",
+        "levelNumber",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecentPlayer": {
+      "title": "RecentPlayer",
+      "description": "Recent multiplayer teammate record stored under the owner's profile.",
+      "type": "object",
+      "properties": {
+        "peerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "peerPlayerId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^GRV-[A-Z0-9]{6}$"
+        },
+        "peerCallsign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        },
+        "peerSkinId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lastLevelNumber": {
+          "type": "integer"
+        },
+        "lastRoomCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[0-9]{6}$"
+        },
+        "lastPlayedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "peerUid",
+        "peerPlayerId",
+        "peerCallsign",
+        "peerSkinId",
+        "lastLevelNumber",
+        "lastRoomCode",
+        "lastPlayedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{uid}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Public GRAVYX pilot profile & public stats (no email or private save data; bulk list disabled)."
+    },
+    "/players/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateSaveProgress" },
+      "description": "Owner-only synced private game progression (progress document)."
+    },
+    "/players/{uid}/recentPlayers/{peerUid}": {
+      "schema": { "$ref": "#/entities/RecentPlayer" },
+      "description": "Owner-only subcollection of recent multiplayer teammates."
+    },
+    "/playerDirectory/{playerId}": {
+      "schema": { "$ref": "#/entities/PlayerDirectoryEntry" },
+      "description": "Exact-ID public pilot lookup documents (no PII, list disabled)."
+    },
+    "/friendRequests/{pairId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Pending friend requests keyed by sorted uidA_uidB pair ID."
+    },
+    "/friendships/{pairId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Confirmed mutual friendships keyed by sorted uidA_uidB pair ID."
+    },
+    "/gameInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/GameInvite" },
+      "description": "Multiplayer room invitations between confirmed friends."
+    }
+  }
+}
